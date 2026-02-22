@@ -13,30 +13,30 @@ proximity."
 
 ## SQL Query (most flexible)
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.structured_query --dataset '$DATASET' --sql '$SQL'"
+bash command:"cd ~/workspace && python3 -m sra.scripts.structured_query --dataset '$DATASET' --sql '$SQL'"
 ````
 
 ## Filter Query (simpler syntax)
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.structured_query --dataset '$DATASET' --filters '$JSON_FILTERS' --limit 20"
+bash command:"cd ~/workspace && python3 -m sra.scripts.structured_query --dataset '$DATASET' --filters '$JSON_FILTERS' --limit 20"
 ````
 Filters format: {"column": {"op": ">=", "value": 500000}}
 Supported ops: =, !=, >, <, >=, <=, IN, BETWEEN, LIKE, IS NULL, IS NOT NULL
 
 ## Aggregation
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.structured_query --dataset '$DATASET' --sql 'SELECT borough, AVG(sale_price), COUNT(*) FROM $DATASET GROUP BY borough'"
+bash command:"cd ~/workspace && python3 -m sra.scripts.structured_query --dataset '$DATASET' --sql 'SELECT borough, AVG(sale_price), COUNT(*) FROM $DATASET GROUP BY borough'"
 ````
 
 ## Geospatial Radius Query
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.structured_query --dataset '$DATASET' --radius --lat $LAT --lng $LNG --miles $RADIUS"
+bash command:"cd ~/workspace && python3 -m sra.scripts.structured_query --dataset '$DATASET' --radius --lat $LAT --lng $LNG --miles $RADIUS"
 ````
 Returns property IDs within the radius. You can then query for full details on those IDs.
 
 ## List Available Datasets
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.structured_query --list-datasets"
+bash command:"cd ~/workspace && python3 -m sra.scripts.structured_query --list-datasets"
 ````
 
 ## Important Notes

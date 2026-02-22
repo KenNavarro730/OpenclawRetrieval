@@ -13,17 +13,17 @@ that's handled by OpenClaw's native memory_search."
 
 ## Search by description/meaning
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.semantic_search --dataset '$DATASET' --column '$TEXT_COLUMN' --query '$SEARCH_QUERY' --max-results 10"
+bash command:"cd ~/workspace && python3 -m sra.scripts.semantic_search --dataset '$DATASET' --column '$TEXT_COLUMN' --query '$SEARCH_QUERY' --max-results 10"
 ````
 
 ## Find similar to a specific record
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.semantic_search --dataset '$DATASET' --column '$TEXT_COLUMN' --similar-to '$RECORD_ID' --max-results 10"
+bash command:"cd ~/workspace && python3 -m sra.scripts.semantic_search --dataset '$DATASET' --column '$TEXT_COLUMN' --similar-to '$RECORD_ID' --max-results 10"
 ````
 
 ## List available text collections
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.semantic_search --list-collections"
+bash command:"cd ~/workspace && python3 -m sra.scripts.semantic_search --list-collections"
 ````
 
 ## Notes

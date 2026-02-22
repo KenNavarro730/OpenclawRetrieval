@@ -13,7 +13,7 @@ Classify data columns and route them to optimal storage backends.
 
 ## Step 1: Analyze schema (ALWAYS do this first)
 ```bash
-bash command:"cd ~/workspace && python -m sra.scripts.analyze_schema --file '$FILE_PATH' --sample-size 10000"
+bash command:"cd ~/workspace && python3 -m sra.scripts.analyze_schema --file '$FILE_PATH' --sample-size 10000"
 ```
 
 This prints a table showing each column's detected type, confidence, and target store(s).
@@ -21,7 +21,7 @@ Show the user this table and ask if any columns should be reclassified before pr
 
 ## Step 2: Run full ingestion
 ```bash
-bash command:"cd ~/workspace && python -m sra.scripts.ingest --file '$FILE_PATH' --dataset '$DATASET_NAME' --primary-key '$PK_COLUMN'"
+bash command:"cd ~/workspace && python3 -m sra.scripts.ingest --file '$FILE_PATH' --dataset '$DATASET_NAME' --primary-key '$PK_COLUMN'"
 ```
 
 Optional flags:
@@ -34,12 +34,12 @@ Optional flags:
 
 ## Graph-only re-ingestion (skips structured/vector/geospatial)
 ```bash
-bash command:"cd ~/workspace && python -m sra.scripts.ingest --file '$FILE' --dataset '$DATASET' --primary-key '$KEY' --graph-only --batch-size 50"
+bash command:"cd ~/workspace && python3 -m sra.scripts.ingest --file '$FILE' --dataset '$DATASET' --primary-key '$KEY' --graph-only --batch-size 50"
 ```
 
 ## Step 3: Resume interrupted ingestion
 ```bash
-bash command:"cd ~/workspace && python -m sra.scripts.ingest --resume --dataset '$DATASET_NAME'"
+bash command:"cd ~/workspace && python3 -m sra.scripts.ingest --resume --dataset '$DATASET_NAME'"
 ```
 
 ## After ingestion completes:

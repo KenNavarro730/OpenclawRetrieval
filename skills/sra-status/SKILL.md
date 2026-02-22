@@ -9,7 +9,7 @@ datasets are loaded, storage statistics, and system health. Use when the user as
 
 ## Full status report
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.status_report"
+bash command:"cd ~/workspace && python3 -m sra.scripts.status_report"
 ````
 
 Shows:

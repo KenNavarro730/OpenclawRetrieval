@@ -12,24 +12,24 @@ organizations. Requires Graphiti + FalkorDB to be running (Docker)."
 
 ## Search for relationships/facts
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.graph_query --dataset '$DATASET' --facts '$QUERY' --max-results 10"
+bash command:"cd ~/workspace && python3 -m sra.scripts.graph_query --dataset '$DATASET' --facts '$QUERY' --max-results 10"
 ````
 Example: "Who owns properties in Brooklyn?"
 
 ## Search for entities (people, properties, orgs)
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.graph_query --dataset '$DATASET' --entities '$QUERY' --max-results 10"
+bash command:"cd ~/workspace && python3 -m sra.scripts.graph_query --dataset '$DATASET' --entities '$QUERY' --max-results 10"
 ````
 Example: "John Smith" or "123 Bedford Ave"
 
 ## Get recent activity
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.graph_query --dataset '$DATASET' --recent 20"
+bash command:"cd ~/workspace && python3 -m sra.scripts.graph_query --dataset '$DATASET' --recent 20"
 ````
 
 ## Check graph health
 ````bash
-bash command:"cd ~/workspace && python -m sra.scripts.graph_query --health"
+bash command:"cd ~/workspace && python3 -m sra.scripts.graph_query --health"
 ````
 
 ## Notes

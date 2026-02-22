@@ -32,6 +32,7 @@ sra-data/demo/
 .env
 .env.*
 *.env
+!.env.example
 .secret*
 *.key
 *.pem
@@ -62,6 +63,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.code-workspace
+node_modules/
 
 # Logs
 *.log
