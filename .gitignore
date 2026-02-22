@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.whl
+venv/
+.venv/
+env/
+
+# Data stores (runtime, not source)
+sra-data/structured/*.db
+sra-data/structured/*.db-wal
+sra-data/structured/*.db-shm
+sra-data/vectors/
+sra-data/checkpoints/
+sra-data/reports/
+sra-data/schema_mappings/
+
+# Test and demo data
+sra-data/bridge_test_data_2500.csv
+sra-data/demo/
+*.csv
+!sra/scripts/generate_demo.py
+
+# Environment and secrets
+.env
+.env.*
+*.env
+.secret*
+*.key
+*.pem
+*.crt
+credentials/
+.openclaw/
+openclaw.json
+auth.json
+config.json
+MEMORY.md
+
+# API keys (catch any stray files)
+*api_key*
+*apikey*
+*secret*
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+*.log
+logs/
+
+# Model cache
+.cache/
+models/
+*.bin
+*.onnx

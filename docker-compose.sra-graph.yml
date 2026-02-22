@@ -1,0 +1,44 @@
+services:
+  sra-neo4j:
+    image: neo4j:5.26.2
+    container_name: sra-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-changeme}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    networks:
+      - sra-net
+
+  sra-graphiti:
+    image: zepai/graphiti:latest
+    container_name: sra-graphiti
+    restart: unless-stopped
+    depends_on:
+      sra-neo4j:
+        condition: service_started
+    environment:
+      NEO4J_URI: bolt://sra-neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-changeme}
+      db_backend: neo4j
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?OPENAI_API_KEY must be set}
+    command:
+      - uv
+      - run
+      - uvicorn
+      - graph_service.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    ports:
+      - "8001:8000"
+    networks:
+      - sra-net
+
+networks:
+  sra-net:
+    external: true
+    name: sra-net
