@@ -11,45 +11,40 @@ Ask it "find renovated multi-family properties under $3M near the Bedford Ave L 
 | [**ARCHITECTURE.md**](ARCHITECTURE.md) | How SRA works — the 4 stores, ingestion pipeline, query routing, skill system, agent configuration, and what's production-ready vs what needs upgrading |
 | [**DEMO_README.md**](DEMO_README.md) | Full demo walkthrough with actual query results, distance scores, and annotations showing where the embedding model works well vs where it struggles |
 | [**SYNTHETIC_DATA.md**](SYNTHETIC_DATA.md) | Description of the 2,500-row test dataset — column breakdown, embedded patterns (circular LLC trading, shared agents, 1031 exchanges), and how to regenerate |
-| [**DEMO_TEST_SCRIPT.md**](sra-demo-test-script-v2.md) | The 20-test protocol used to validate the system — prompts, pass/fail criteria, scoring thresholds, and common failure patterns |
-
-## Quick start
-
-```bash
-# Start graph infrastructure
-docker-compose up -d
-
-# Copy .env.example to .env and add your API keys
-cp .env.example .env
-
-# Ingest the demo dataset
-cd ~/workspace
-python3 -m sra.scripts.ingest \
-  --file sra-data/bridge_test_data_2500.csv \
-  --dataset bridge_nyc \
-  --primary-key record_id
-
-# Open OpenClaw webchat and start querying
-```
+| [**SRADEMOFINAL.pdf**](SRADEMOFINAL.pdf) | Complete demo transcript — 19/19 tests passed, every prompt and agent response with verdicts, store coverage stats, and scoring summary |
 
 ## Repo structure
 
 ```
-├── AGENTS.md                  # Agent routing protocol
-├── SOUL.md                    # Agent identity (skill orchestrator)
-├── HEARTBEAT.md               # Recurring skill compliance check
-├── TOOLS.md                   # Tool definitions
-├── MEMORY.md.example          # Session state template
+├── AGENTS.md                       # Agent routing protocol
+├── SOUL.md                         # Agent identity (skill orchestrator)
+├── HEARTBEAT.md                    # Recurring skill compliance check
+├── IDENTITY.md                     # Agent persona
+├── BOOTSTRAP.md                    # Session initialization
+├── TOOLS.md                        # Tool definitions
+├── USER.md                         # User context
+├── MEMORY.md.example               # Session state template
+├── ARCHITECTURE.md                 # How SRA works
+├── DEMO_README.md                  # Demo walkthrough with annotations
+├── SYNTHETIC_DATA.md               # Test data description
+├── SRADEMOFINAL.pdf                # Full demo transcript (19/19 passed)
 ├── skills/
-│   ├── sra-ingest/            # Schema analysis + ingestion
-│   ├── sra-structured/        # SQL, aggregation, geospatial queries
-│   ├── sra-semantic/          # ChromaDB vector search
-│   ├── sra-graph/             # Graphiti entity relationships
-│   └── sra-status/            # Store health check
+│   ├── sra-ingest/SKILL.md         # Schema analysis + ingestion
+│   ├── sra-structured/SKILL.md     # SQL, aggregation, geospatial queries
+│   ├── sra-semantic/SKILL.md       # ChromaDB vector search
+│   ├── sra-graph/SKILL.md          # Graphiti entity relationships
+│   └── sra-status/SKILL.md         # Store health check
 ├── sra/
-│   ├── scripts/               # Python skill implementations
-│   └── lib/                   # Shared utilities
-├── sra-data/                  # Data directory (gitignored except .gitkeep)
-├── docker-compose.yml         # Neo4j + Graphiti containers
-└── .env.example               # API key template
+│   ├── classifier/                 # Column classifier + heuristics
+│   ├── profiler/                   # Schema profiler
+│   ├── stores/                     # Structured, vector, graph store implementations
+│   ├── scripts/                    # Skill script entry points
+│   ├── tests/                      # Unit tests
+│   └── utils/                      # Chunked reader + helpers
+├── sra-data/
+│   └── bridge_test_data_2500.csv   # Demo dataset (2,500 NYC transactions)
+├── docker-compose.yml              # Base containers
+├── docker-compose.sra-graph.yml    # Neo4j + Graphiti containers
+├── requirements-sra.txt            # Python dependencies
+└── .env.example                    # API key template
 ```
